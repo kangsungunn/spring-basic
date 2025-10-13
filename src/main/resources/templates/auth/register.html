@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>회원가입 - Hatchery</title>
+    <style>
+        @import url('/styles/index.css');
+
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: #000000;
+        }
+
+        .register-card {
+            width: 100%;
+            max-width: 420px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            padding: 32px;
+        }
+
+        .register-title {
+            text-align: center;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .form-group { margin-bottom: 14px; }
+
+        .label { display: block; font-size: 0.9rem; color: #444; margin-bottom: 6px; }
+
+        .input {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 12px;
+            border: 1px solid #e5e7eb;
+            background: #fff;
+            font-size: 0.95rem;
+            outline: none;
+            transition: box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+
+        .input:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.15);
+        }
+
+        .helper { font-size: 0.8rem; color: #666; margin-top: 6px; }
+
+        .checkbox-row { display: flex; align-items: center; gap: 8px; font-size: 0.9rem; color: #444; }
+
+        .register-button {
+            width: 100%;
+            padding: 14px 16px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.15s ease, box-shadow 0.2s ease;
+            margin-top: 6px;
+        }
+
+        .register-button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 10px 24px rgba(102, 126, 234, 0.35);
+        }
+
+        .register-meta {
+            margin-top: 12px;
+            font-size: 0.85rem;
+            color: #555;
+            text-align: center;
+        }
+
+        .register-meta a { color: #667eea; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <main class="register-card">
+        <h1 class="register-title">회원가입</h1>
+        <form action="/register" method="post">
+            <div class="form-group">
+                <label for="name" class="label">이름</label>
+                <input id="name" name="name" type="text" class="input" placeholder="이름" required>
+            </div>
+            <div class="form-group">
+                <label for="email" class="label">이메일</label>
+                <input id="email" name="email" type="email" class="input" placeholder="you@example.com" required>
+            </div>
+            <div class="form-group">
+                <label for="username" class="label">아이디</label>
+                <input id="username" name="username" type="text" class="input" placeholder="아이디" required>
+            </div>
+            <div class="form-group">
+                <label for="password" class="label">비밀번호</label>
+                <input id="password" name="password" type="password" class="input" placeholder="비밀번호" minlength="8" required>
+                <p class="helper">8자 이상, 영문/숫자/특수문자 조합 권장</p>
+            </div>
+            <div class="form-group">
+                <label for="confirmPassword" class="label">비밀번호 확인</label>
+                <input id="confirmPassword" name="confirmPassword" type="password" class="input" placeholder="비밀번호 확인" minlength="8" required>
+            </div>
+            <div class="form-group">
+                <label class="checkbox-row">
+                    <input type="checkbox" name="agree" required>
+                    서비스 이용약관 및 개인정보 처리방침에 동의합니다.
+                </label>
+            </div>
+
+            <button type="submit" class="register-button">회원가입</button>
+
+            <p class="register-meta">
+                이미 계정이 있으신가요? <a href="/auth/login.html">로그인</a>
+            </p>
+        </form>
+    </main>
+</body>
+</html>
+
+

@@ -157,5 +157,148 @@
         </div>
     </div>
 
+    <script>
+        let display = document.getElementById('display');
+        let currentInput = '0';
+        let operator = null;
+        let previousInput = null;
+        let shouldResetDisplay = false;
+        let history = [];
+
+        function updateDisplay() {
+            display.textContent = currentInput;
+        }
+
+        function addToHistory(expression, result) {
+            history.unshift(`${expression} = ${result}`);
+            if (history.length > 10) {
+                history.pop();
+            }
+            updateHistoryDisplay();
+        }
+
+        function updateHistoryDisplay() {
+            const historyList = document.getElementById('historyList');
+            historyList.innerHTML = history.map(item => 
+                `<div class="history-item">${item}</div>`
+            ).join('');
+        }
+
+        function clear() {
+            currentInput = '0';
+            operator = null;
+            previousInput = null;
+            shouldResetDisplay = false;
+            updateDisplay();
+        }
+
+        function clearEntry() {
+            currentInput = '0';
+            updateDisplay();
+        }
+
+        function backspace() {
+            if (currentInput.length > 1) {
+                currentInput = currentInput.slice(0, -1);
+            } else {
+                currentInput = '0';
+            }
+            updateDisplay();
+        }
+
+        function inputNumber(num) {
+            if (shouldResetDisplay) {
+                currentInput = num;
+                shouldResetDisplay = false;
+            } else {
+                currentInput = currentInput === '0' ? num : currentInput + num;
+            }
+            updateDisplay();
+        }
+
+        function inputDecimal() {
+            if (shouldResetDisplay) {
+                currentInput = '0.';
+                shouldResetDisplay = false;
+            } else if (currentInput.indexOf('.') === -1) {
+                currentInput += '.';
+            }
+            updateDisplay();
+        }
+
+        function setOperator(op) {
+            if (operator !== null && !shouldResetDisplay) {
+                calculate();
+            }
+            operator = op;
+            previousInput = currentInput;
+            shouldResetDisplay = true;
+        }
+
+        function calculate() {
+            if (operator === null || shouldResetDisplay) return;
+
+            const prev = parseFloat(previousInput);
+            const current = parseFloat(currentInput);
+            let result;
+
+            switch (operator) {
+                case '+':
+                    result = prev + current;
+                    break;
+                case '-':
+                    result = prev - current;
+                    break;
+                case '×':
+                    result = prev * current;
+                    break;
+                case '÷':
+                    if (current === 0) {
+                        alert('0으로 나눌 수 없습니다!');
+                        return;
+                    }
+                    result = prev / current;
+                    break;
+                default:
+                    return;
+            }
+
+            const expression = `${previousInput} ${operator} ${currentInput}`;
+            addToHistory(expression, result);
+
+            currentInput = result.toString();
+            operator = null;
+            previousInput = null;
+            shouldResetDisplay = true;
+            updateDisplay();
+        }
+
+        // Event listeners
+        document.querySelectorAll('.btn').forEach(button => {
+            button.addEventListener('click', () => {
+                const text = button.textContent;
+
+                if (text >= '0' && text <= '9') {
+                    inputNumber(text);
+                } else if (text === '.') {
+                    inputDecimal();
+                } else if (text === 'C') {
+                    clear();
+                } else if (text === 'CE') {
+                    clearEntry();
+                } else if (text === '⌫') {
+                    backspace();
+                } else if (text === '=') {
+                    calculate();
+                } else if (['+', '-', '×', '÷'].includes(text)) {
+                    setOperator(text);
+                }
+            });
+        });
+
+        // Initialize display
+        updateDisplay();
+    </script>
+
 </body>
 </html>

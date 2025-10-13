@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>로그인 - Hatchery</title>
+    <style>
+        @import url('/styles/index.css');
+
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: #000000;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 380px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            padding: 32px;
+        }
+
+        .login-title {
+            text-align: center;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .form-group { margin-bottom: 16px; }
+
+        .input {
+            width: 100%;
+            padding: 14px 16px;
+            border-radius: 12px;
+            border: 1px solid #e5e7eb;
+            background: #fff;
+            font-size: 0.95rem;
+            outline: none;
+            transition: box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+
+        .input:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.15);
+        }
+
+        .login-button {
+            width: 100%;
+            padding: 14px 16px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #fff;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.15s ease, box-shadow 0.2s ease;
+        }
+
+        .login-button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 10px 24px rgba(102, 126, 234, 0.35);
+        }
+
+        .login-meta {
+            margin-top: 12px;
+            font-size: 0.85rem;
+            color: #555;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .login-meta a {
+            color: #667eea;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <main class="login-card">
+        <h1 class="login-title">로그인</h1>
+        <form action="/login" method="post">
+            <div class="form-group">
+                <label for="username" class="sr-only">아이디</label>
+                <input id="username" name="username" type="text" class="input" placeholder="아이디" required>
+            </div>
+            <div class="form-group">
+                <label for="password" class="sr-only">비밀번호</label>
+                <input id="password" name="password" type="password" class="input" placeholder="비밀번호" required>
+            </div>
+            <button type="submit" class="login-button">로그인</button>
+            <div class="login-meta">
+                <a href="#">계정을 까먹으셨나요?</a>
+                <a href="#">회원가입</a>
+            </div>
+        </form>
+    </main>
+</body>
+</html>
+
+
