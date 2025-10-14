@@ -1,4 +1,5 @@
-package kr.hatchery.api.controller;
+package kr.hatchery.api.auth;
+
 
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -11,33 +12,33 @@ public class HomeController {
         return "index";
     }
 
-    @GetMapping("/auth/login")
-    public String login() {
+    @GetMapping("/auth/login.html")
+    public String loginHtml() {
         return "auth/login";
     }
 
-    @GetMapping("/auth/register")
-    public String register() {
+    @GetMapping("/auth/register.html")
+    public String registerHtml() {
         return "auth/register";
     }
 
     @GetMapping("/calculator/plus")
     public String plus() {
-        return "contents/calculator/plus";
+        return "calculator/plus";
     }
 
     @GetMapping("/calculator/minus")
     public String minus() {
-        return "contents/calculator/minus";
+        return "calculator/minus";
     }
 
     @GetMapping("/calculator/multiply")
     public String multiply() {
-        return "contents/calculator/multiply";
+        return "calculator/multiply";
     }
 
     @GetMapping("/calculator/divide")
     public String divide() {
-        return "contents/calculator/divide";
+            return "calculator/divide";
     }   
     }
